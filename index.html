@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiji Campus Bus & Weather Dashboard</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container Card */
+        .dashboard-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #005f73;
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* Card Sections */
+        .card {
+            background-color: #e9f5f5;
+            border-left: 5px solid #0a9396;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #005f73;
+            font-size: 1.2rem;
+        }
+
+        /* Input and Button Styling */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #0a9396;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #005f73;
+        }
+
+        /* Output Result Box */
+        .result-box {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #ffffff;
+            border: 1px dashed #0a9396;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #001219;
+            text-align: center;
+        }
+
+        /* Weather Info Styling */
+        .weather-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .weather-temp {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ca6702;
+        }
+
+        .weather-details {
+            text-align: right;
+            color: #555;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <h1>Fiji Campus Bus & Weather Dashboard</h1>
+
+        <!-- Weather Section -->
+        <div class="card">
+            <h2>Suva Weather Today</h2>
+            <div class="weather-info">
+                <div>
+                    <div class="weather-temp" id="suva-temp">28°C</div>
+                    <span id="suva-desc">Partly Cloudy & Tropical</span>
+                </div>
+                <div class="weather-details">
+                    <div>Humidity: 78%</div>
+                    <div>Wind: 14 km/h ESE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bus Fare Calculator Section -->
+        <div class="card">
+            <h2>Bus Fare Calculator</h2>
+            <div class="input-group">
+                <label for="budget">Enter your budget (FJD $):</label>
+                <input type="number" id="budget" min="0" step="0.10" placeholder="e.g., 15.00">
+                <button onclick="calculateRides()">Calculate Rides</button>
+            </div>
+            
+            <!-- Result Display -->
+            <div class="result-box" id="result">
+                Enter a budget above to calculate available rides.
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /**
+         * Calculates the total number of bus rides affordable based on the input budget.
+         * Bus fare is fixed at $1.50 FJD per ride.
+         */
+        function calculateRides() {
+            // Cost per bus ride in FJD
+            const FARE_PER_RIDE = 1.50;
+
+            // Get the user input value
+            const budgetInput = document.getElementById('budget').value;
+            const budget = parseFloat(budgetInput);
+
+            // Get the output container element
+            const resultElement = document.getElementById('result');
+
+            // Validate user input
+            if (isNaN(budget) || budget <= 0) {
+                resultElement.style.color = '#ae2012'; // Red warning text
+                resultElement.textContent = 'Please enter a valid budget amount in FJD.';
+                return;
+            }
+
+            // Perform calculation
+            const totalRides = Math.floor(budget / FARE_PER_RIDE);
+            const remainingBalance = (budget - (totalRides * FARE_PER_RIDE)).toFixed(2);
+
+            // Display result to the student
+            resultElement.style.color = '#001219'; // Default text color
+            resultElement.innerHTML = `
+                With <strong>$${budget.toFixed(2)} FJD</strong>, you can afford:<br>
+                <span style="font-size: 1.4rem; color: #0a9396;">${totalRides} bus ride${totalRides === 1 ? '' : 's'}</span><br>
+                <small>(Remaining balance: $${remainingBalance} FJD)</small>
+            `;
+        }
+    </script>
+</body>
+</html>
